@@ -98,16 +98,29 @@
 
     .second-header ul li {
         display: flex;
-        justify-content: flex-start;
-        /* ← 左寄せに変更 */
         align-items: center;
-        padding: 8px 12px;
+        justify-content: flex-start;
+        align-items: flex-start;
+        /* ← 左寄せに変更 */
+        padding: 8px 0 8px 40px;
         border-bottom: 1px solid #ddd;
         width: 100%;
         box-sizing: border-box;
         position: relative;
         /* ← 右端にアイコンを固定するため追加 */
     }
+
+    .text-group {
+        display: flex;             /* ← blockではなくflexに */
+        flex-direction: column;    /* ← 日本語と英語を縦に配置 */
+        align-items: flex-start;   /* ← 左寄せ */
+        justify-content: center;
+        gap: 2px;
+        text-align: left;
+        margin-left: 0;
+        padding: 0;
+    }
+    
 
     .text-group a {
         text-decoration: none;
