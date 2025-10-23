@@ -1,0 +1,671 @@
+@charset "utf-8";
+
+@media(max-width:600px) {
+    header {
+        position: relative;
+    }
+
+    .first-header {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        /* ロゴとハンバーガーを左右に配置 */
+        align-items: flex-start;
+        /* 上揃え */
+        padding: 20px 0 0;
+        height: 240px;
+    }
+
+    .first-header .dd-img {
+        width: 180px;
+        height: auto;
+        margin: 0 25px 0;
+    }
+
+    .first-header ul {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        justify-content: center;
+        margin: 20px 0 0;
+        gap: 0;
+    }
+
+    .first-header li {
+        border-right: 1px solid #ddd;
+        border-top: 1px solid #ddd;
+        padding: 10px 0;
+        height: 60px;
+    }
+
+    .first-header div:nth-child(1) {
+        flex-direction: column;
+    }
+
+    /* ハンバーガーメニュー表示 */
+    .first-header div:nth-child(2) {
+        top: 0;
+        left: 0;
+        right: 0;
+        margin-left: auto;
+    }
+
+    .first-header li:nth-child(3) {
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .first-header li:nth-child(4) {
+        border-left: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+
+    }
+
+    .first-header li:nth-child(5) {
+        border-right: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .first-header li span {
+        font-size: 12px;
+    }
+
+    .second-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: rgba(255, 255, 255, 0.9);
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        z-index: 1000;
+        overflow-y: auto;
+    }
+
+    /* 表示状態 */
+    .second-header.active {
+        display: flex;
+    }
+
+    /* メニューリスト */
+    .second-header ul {
+        padding: 0;
+        margin: 0;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .second-header ul li {
+        display: flex;
+        justify-content: flex-start;
+        /* ← 左寄せに変更 */
+        align-items: center;
+        padding: 8px 12px;
+        border-bottom: 1px solid #ddd;
+        width: 100%;
+        box-sizing: border-box;
+        position: relative;
+        /* ← 右端にアイコンを固定するため追加 */
+    }
+
+    .text-group a {
+        text-decoration: none;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .second-header ul li span {
+        font-size: 10px;
+        color: #AD8C47;
+    }
+
+    .second-header ul li:last-child {
+        border-bottom: none;
+    }
+
+    .spz-img {
+        display: block;
+        width: 18px;
+        height: 25px;
+        cursor: pointer;
+        position: absolute;
+        /* ← 絶対配置に変更 */
+        top: 15px;
+        right: 30px;
+    }
+
+    .splogo-img {
+        display: block;
+        width: 400px;
+        height: auto;
+        margin: 60px auto;
+    }
+
+
+    /* ハンバーガーアイコン */
+    .sp-menu {
+        display: block;
+        position: absolute;
+        cursor: pointer;
+    }
+
+    .sp-menu #open {
+        display: block;
+        position: absolute;
+        width: 60px;
+        top: 20px;
+        right: 20px;
+    }
+
+    .second-header #close {
+        display: block;
+        position: absolute;
+        width: 60px;
+        cursor: pointer;
+        top: 20px;
+        right: 20px;
+    }
+
+
+    /* ブランドスローガン */
+    .slogan {
+        margin: 20px 0 40px;
+    }
+
+    .slogan h1::before,
+    .slogan h1::after {
+        max-width: 100px;
+    }
+
+    .slogan img {
+        width: 550px;
+    }
+
+    .g-slogan {
+        padding: 30px 0;
+    }
+
+    /* おすすめ */
+    .recommend h1::before,
+    .recommend h1::after {
+        background: #AD8C47;
+        max-width: 150px;
+    }
+
+    .recommend ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px 10px;
+        /* 行間・列間をしっかり制御 */
+        padding: 40px;
+        justify-items: center;
+        /* 中央寄せ */
+    }
+
+    .recommend li {
+        padding: 0;
+    }
+
+    .recommend img {
+        width: 250px;
+        height: auto;
+    }
+
+    .recommend li p {
+        font-size: 12px;
+        line-height: 1.4;
+        width: auto;
+        /* ← これ重要！pの幅を広げない */
+        text-align: center;
+    }
+
+    /* トピック */
+    .topics h1::before,
+    .topics h1::after {
+        max-width: 150px;
+    }
+
+    .topics img {
+        width: 250px;
+        height: auto;
+        padding: 0;
+    }
+
+    .topics div:nth-of-type(2) {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        /* ← 画像の間隔をつける */
+    }
+
+    /* ニュース */
+    .news h1::before,
+    .news h1::after {
+        max-width: 150px;
+    }
+
+    .news ul {
+        margin-left: 40px;
+        /* ← 左に少し余白を取る */
+    }
+
+    .news li {
+        max-width: 520px;
+    }
+
+    /* サービス */
+    .service h1::before,
+    .service h1::after {
+        max-width: 100px;
+    }
+
+    .service ul {
+        grid-template-columns: repeat(3, 1fr);
+        /* 3列 */
+    }
+
+    /* ムービー */
+    .movie {
+        padding: 40px 0;
+    }
+
+    .movie h1::before,
+    .movie h1::after {
+        max-width: 150px;
+    }
+
+    .movie img {
+        width: 270px;
+    }
+
+    .movie ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 30px 20px 0;
+    }
+
+    .movie a {
+        width: 270px;
+        /* display: flex; */
+        flex-direction: column;
+        /* ← 画像と文字を縦並びに */
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    /* 採用情報 */
+    .g-recruit h1::before,
+    .g-recruit h1::after {
+        max-width: 150px;
+    }
+
+    .recruit ul {
+        padding: 50px 0;
+    }
+
+    .recruit li {
+        width: 180px;
+        flex-direction: column-reverse;
+    }
+
+    .recruit img {
+        width: 180px;
+        height: auto;
+    }
+
+    .recruit li p {
+        font-size: 15px;
+        padding: 10px 0;
+    }
+
+    /* インフォメーション */
+    .in-pcimg {
+        display: none;
+    }
+
+    .g-information h1::before,
+    .g-information h1::after {
+        max-width: 100px;
+    }
+
+    .Affiliated-store {
+        max-width: 600px;
+        margin: 40px 10px;
+    }
+
+    .Affiliated-store .in-spimg {
+        display: block;
+        width: 180px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* 店舗情報 */
+    .sh-pcimg {
+        display: none;
+    }
+
+    .g-shop h1::before,
+    .g-shop h1::after {
+        max-width: 150px;
+    }
+
+    .shop-search {
+        max-width: 600px;
+        margin: 50px 10px;
+    }
+
+    .shop-search .sh-spimg {
+        display: block;
+        width: 180px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .shop-search p img {
+        width: 20px;
+    }
+
+    /* footer */
+    .footer-ulwrap {
+        margin-top: 40px;
+        padding: 40px 0;
+        gap: 12px;
+    }
+
+    .footer-ulwrap a {
+        font-size: 13px;
+    }
+
+    /* ロゴ */
+    .logo p {
+        font-size: 13px;
+    }
+}
+
+@media(max-width:400px) {
+    .first-header {
+        padding: 30px 0 0;
+        height: 230px;
+        display: block;
+    }
+
+    .first-header .dd-img {
+        width: 140px;
+        height: auto;
+        margin: 0 30px 0;
+    }
+
+    .first-header li {
+        padding: 10px 0;
+    }
+
+    .first-header ul li span {
+        font-size: 10px;
+    }
+
+    /* ハンバーガーメニュー */
+    /* ハンバーガーアイコンを小さめに */
+    .sp-menu #open {
+        width: 60px;
+    }
+
+    /* 閉じるアイコンも小さく */
+    .second-header #close {
+        width: 60px;
+        top: 15px;
+        right: 15px;
+    }
+
+    /* メニュー文字も小さく */
+    .second-header ul li a {
+        font-size: 14px;
+    }
+
+    .second-header ul li span {
+        font-size: 10px;
+    }
+
+    .splogo-img {
+        display: block;
+        width: 300px;
+        height: auto;
+        margin: 60px auto;
+    }
+
+    /* ブランドスローガン */
+    .slogan {
+        margin: 20px 0 40px;
+    }
+
+    .slogan h1::before,
+    .slogan h1::after {
+        max-width: 50px;
+    }
+
+    .slogan img {
+        width: 380px;
+        margin: 0 0 30px;
+    }
+
+    .g-slogan {
+        padding: 30px 0 10px;
+    }
+
+    /* おすすめ */
+    .recommend h1::before,
+    .recommend h1::after {
+        max-width: 100px;
+    }
+
+    .recommend ul {
+        padding: 10px;
+    }
+
+    .recommend li {
+        padding: 0;
+    }
+
+    .recommend img {
+        width: 150px;
+        height: auto;
+    }
+
+    .recommend li p {
+        padding: 0;
+    }
+
+    /* トピック */
+    .topics h1::before,
+    .topics h1::after {
+        max-width: 100px;
+    }
+
+    .g-topics {
+        margin: 70px 0 15px;
+        padding: 0;
+        color: #333333;
+        line-height: 1.2;
+    }
+
+    .topics img {
+        width: 150px;
+        height: auto;
+        padding: 0;
+    }
+
+    .topics div:nth-of-type(2) {
+        gap: 45px;
+    }
+
+    /* ニュース */
+    .news h1::before,
+    .news h1::after {
+        max-width: 100px;
+    }
+
+    .news ul {
+        margin-left: 30px;
+        /* ← 左に少し余白を取る */
+    }
+
+    .news li {
+        max-width: 340px;
+    }
+
+    .g-news {
+        margin-top: 90px;
+        padding: 0 0 15px;
+    }
+
+    /* サービス */
+    .service h1::before,
+    .service h1::after {
+        max-width: 50px;
+    }
+
+    .service ul {
+        grid-template-columns: repeat(3, 1fr);
+        /* 3列 */
+    }
+
+    .service img {
+        width: 100px;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        display: block;
+    }
+
+    .service p {
+        width: 100px;
+        margin-top: 8px;
+        font-size: 12px;
+    }
+
+    .g-service {
+        padding: 70px 0 0;
+    }
+
+    .movie {
+        padding: 30px 0;
+    }
+
+    /* ムービー */
+    .movie h1::before,
+    .movie h1::after {
+        max-width: 100px;
+    }
+
+    .movie img {
+        width: 180px;
+    }
+
+    .movie ul {
+        gap: 15px;
+        padding: 20px 10px 0;
+    }
+
+    .movie a {
+        width: 180px;
+        flex-direction: column;
+        /* ← 画像と文字を縦並びに */
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    /* 採用情報 */
+    .g-recruit h1::before,
+    .g-recruit h1::after {
+        max-width: 100px;
+    }
+
+    .recruit ul {
+        padding: 15px 0 30px;
+    }
+
+    .recruit li {
+        width: 110px;
+    }
+
+    .recruit img {
+        width: 110px;
+        height: auto;
+    }
+
+    .recruit li p {
+        font-size: 12px;
+    }
+
+    /* インフォメーション */
+    .g-information h1::before,
+    .g-information h1::after {
+        max-width: 50px;
+    }
+
+    .Affiliated-store {
+        max-width: 377px;
+        margin: 20px 10px 70px;
+    }
+
+    .Affiliated-store .in-spimg {
+        width: 120px;
+    }
+
+    .Affiliated-store p {
+        font-size: 17px;
+    }
+
+    /* 店舗情報 */
+    .g-shop h1::before,
+    .g-shop h1::after {
+        max-width: 100px;
+    }
+
+    .shop-search {
+        max-width: 600px;
+        margin: 20px 10px 30px;
+    }
+
+    .shop-search .sh-spimg {
+        width: 120px;
+    }
+
+    .shop-search p {
+        font-size: 17px;
+    }
+
+    .shop-search p img {
+        width: 15px;
+    }
+
+    /* アイコン */
+    .icon {
+        text-align: center;
+        margin-top: 100px;
+    }
+
+    /* footer */
+    .footer-ulwrap {
+        margin-top: 30px;
+        padding: 20px 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .footer-ulwrap a {
+        font-size: 10px;
+    }
+
+    /* ロゴ */
+    .logo img {
+        width: 250px;
+    }
+
+    .logo p {
+        font-size: 10px;
+    }
+}
